@@ -7,9 +7,9 @@ Static website for Reframe Aging PLLC — the professional platform of Tim Nguye
 
 ---
 
-## The one rule: everything lives at the root
+## The one rule: every public page lives at the root
 
-Every file in this site sits at the **top level of the repo**. There are **no subfolders** for pages, and there is only **one `index.html`** (the homepage). If you ever see a file going into a folder, or a second `index.html`, something is wrong — stop and fix it before committing.
+Every public page sits at the **top level of the repo**. Brand assets live in `brand/`, but there are **no page folders**, and there is only **one `index.html`** (the homepage). If a page moves into a folder, or a second `index.html` appears, stop and fix it before committing.
 
 This flat layout is deliberate: it's what keeps uploads from getting confused.
 
@@ -20,13 +20,18 @@ This flat layout is deliberate: it's what keeps uploads from getting confused.
 | File | The page it becomes | Lives at this URL |
 |------|--------------------|-------------------|
 | `index.html` | Homepage | `reframeaging.com/` |
-| `start-here.html` | Start Here | `reframeaging.com/start-here.html` |
-| `about.html` | About Tim | `reframeaging.com/about.html` |
-| `work-with.html` | Services | `reframeaging.com/work-with.html` |
-| `insights.html` | Insights landing | `reframeaging.com/insights.html` |
-| `the-capacity-principle.html` | First article | `reframeaging.com/the-capacity-principle.html` |
-| `workshops.html` | Workshops | `reframeaging.com/workshops.html` |
-| `contact.html` | Contact | `reframeaging.com/contact.html` |
+| `start-here.html` | Start Here | `reframeaging.com/start-here` |
+| `about.html` | About Tim | `reframeaging.com/about` |
+| `services.html` | Services | `reframeaging.com/services` |
+| `geriatric-functional-milestones.html` | Milestones + printable self-check | `reframeaging.com/geriatric-functional-milestones` |
+| `insights.html` | Insights landing | `reframeaging.com/insights` |
+| `the-capacity-principle.html` | Flagship article | `reframeaging.com/the-capacity-principle` |
+| `technology-movement-recovery.html` | Recovery article | `reframeaging.com/technology-movement-recovery` |
+| `workshops.html` | Workshops | `reframeaging.com/workshops` |
+| `for-clinicians.html` | Clinician and student pathway | `reframeaging.com/for-clinicians` |
+| `contact.html` | Contact | `reframeaging.com/contact` |
+| `404.html` | Not-found page | automatic |
+| `_redirects` | Legacy URL redirects | — |
 | `styles.css` | Shared stylesheet (all pages) | — |
 | `sitemap.xml` | Sitemap for search engines | `reframeaging.com/sitemap.xml` |
 | `robots.txt` | Crawl directives | `reframeaging.com/robots.txt` |
@@ -34,7 +39,7 @@ This flat layout is deliberate: it's what keeps uploads from getting confused.
 
 **Important:** `index.html` is the homepage and must always be named exactly `index.html` at the root. `insights.html` is a normal page — it is *not* a second homepage. Don't let the two get swapped.
 
-The favicon (the little tab icon) is now **built into every page directly**, so the site does not depend on any image folder for it.
+The favicon and header/footer logos use the shared files in `brand/`. Do not paste new inline copies into individual pages.
 
 ---
 
@@ -74,20 +79,26 @@ To confirm it worked, open `reframeaging.com` on a phone: the top-left should sh
 - **Change colors, spacing, fonts, layout:** edit `styles.css` only — it controls every page at once.
 - **Add a new article:**
   1. Make a copy of `the-capacity-principle.html` and rename it (e.g. `strength-and-age.html`).
-  2. Update its `<title>`, the `canonical` link, and the `og:url` to the new filename.
+  2. Update its `<title>`, canonical link, and `og:url` to the extensionless public URL.
   3. Replace the article content.
   4. Add a linking card to `insights.html`.
   5. Add a `<url>` line for it to `sitemap.xml`.
 - **Add a new top-level page:** copy any root `.html`, update the nav highlight (`aria-current="page"`), and add the new page to the nav on every other page.
 
+Before uploading, run:
+
+```bash
+node validate-site.mjs
+```
+
+This checks internal links, canonical URLs, shared logo use, footer year, placeholder language, and other consistency rules.
+
 ---
 
 ## Still on Tim's list (content, not code)
 
-- [ ] Add a real headshot to `about.html` (placeholder is in place).
-- [ ] Confirm/replace the LinkedIn and Instagram links in the footers.
-- [ ] Add `og-image.jpg` (1200x630) for nicer social-share previews.
-- [ ] Connect the newsletter form to an email service (ConvertKit / Mailchimp).
+- [ ] Add a real headshot to `about.html` when the final image is available; the current identity card can be replaced without leaving an under-construction message.
+- [ ] Connect a newsletter service when there is a real list workflow; until then, update-list buttons open a personal email.
 - [ ] Submit `https://reframeaging.com/sitemap.xml` in Google Search Console.
 - [ ] Create a Google Business Profile (high-value, free local SEO).
-- [ ] Write the second article (suggested: "Why Strength Matters More Than Age").
+- [ ] Continue the editorial taxonomy in `BRAND-VISION.md` as new articles are added.

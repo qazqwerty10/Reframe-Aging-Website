@@ -121,3 +121,51 @@ Relationships. Community. Contribution. Belonging.
 - Tim's original contributions — the Capacity Principle, Geriatric Functional Milestones — are the intellectual core
 - The tone should feel like a thoughtful clinician, not a wellness influencer or biohacker
 
+## The Editorial Question
+
+Every article, workshop, and educational resource should pass one test:
+
+> **Does this help someone understand aging differently, and does it give them something meaningful to do differently tomorrow?**
+
+The first half protects the idea. The second protects the reader from receiving insight without agency.
+
+## The Care Continuum
+
+Use these stage names consistently across the site and educational materials:
+
+1. **Recovery** — restore function after injury, illness, or surgery.
+2. **Optimization** — build strength, mobility, balance, and confidence beyond baseline.
+3. **Preparation** — reduce modifiable risk and build reserve before it is needed.
+4. **Participation** — remain engaged in the tasks, relationships, and communities that make life meaningful.
+
+Avoid substituting *prevention* or *longevity*. Preparation does not promise that every problem can be prevented; participation keeps the years themselves from becoming the point.
+
+## Evidence and Claim Hierarchy
+
+- **Validated measure:** name the measure and its evidence or normative source.
+- **Reframe Aging synthesis:** identify it plainly as Tim's framework or composite.
+- **Preliminary framework:** describe its intended use and limitations; do not invent a score, cutoff, or time threshold.
+- **Clinical perspective:** use first-person language and avoid presenting interpretation as settled fact.
+- **Borrowed framework:** attribute it consistently or translate the underlying idea into original Reframe Aging language.
+
+Accuracy is part of the brand. Precision should increase trust, not drain the writing of warmth.
+
+## Content Taxonomy
+
+Use one primary category for each new Insight, with a secondary category only when it genuinely improves discovery:
+
+- **Framework**
+- **Recovery**
+- **Balance & Falls**
+- **Strength & Capacity**
+- **For Clinicians**
+
+## Naming and Location
+
+- Public brand: **Reframe Aging**
+- Local/SEO identity: **Reframe Aging PLLC · Denver**
+- Clinical location: **Mile High Physical Therapy & Balance Centers in Denver's Lowry neighborhood**
+- Services URL: **`/services`**
+- Instagram: **[@reframe.aging](https://www.instagram.com/reframe.aging/)**
+- Internal links and canonical URLs: extensionless
+- Small accent text: use the accessible text tone `#4A745A`; preserve the core brand accent `#4E7A5F` for marks, borders, and larger graphic elements
