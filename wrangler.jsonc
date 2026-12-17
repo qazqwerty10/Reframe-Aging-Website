@@ -1,0 +1,29 @@
+// Cloudflare settings for reframeaging.com, kept in Git so every change is
+// reviewed and can be undone. Cloudflare reads this file on every build.
+// Leave the dashboard "Build command" empty: the build runs from here.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Must match the Worker's name in Cloudflare exactly.
+  "name": "reframe-aging-website",
+  "compatibility_date": "2026-08-20",
+  // Builds dist/ and checks it before anything is uploaded. If a check
+  // fails, nothing is uploaded and the live site stays as it was.
+  "build": {
+    "command": "node scripts/build-public.mjs"
+  },
+  "assets": {
+    // Only the public files copied by scripts/build-public.mjs.
+    "directory": "./dist",
+    // Unknown addresses show 404.html, with a 404 status.
+    "not_found_handling": "404-page",
+    // /about.html and /about/ redirect to /about (Cloudflare's default).
+    "html_handling": "auto-trailing-slash"
+  },
+  // Same as the live settings: the workers.dev address and version
+  // preview links stay on. The custom domain is managed in the dashboard.
+  "workers_dev": true,
+  "preview_urls": true,
+  "observability": {
+    "enabled": true
+  }
+}

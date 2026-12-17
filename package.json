@@ -1,0 +1,8 @@
+{
+  "name": "reframe-aging-website",
+  "private": true,
+  "description": "Pins the Cloudflare deploy tool (Wrangler) so builds do not change version on their own. The website itself has no dependencies.",
+  "devDependencies": {
+    "wrangler": "4.175.0"
+  }
+}
