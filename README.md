@@ -3,13 +3,13 @@
 Static website for Reframe Aging PLLC — the professional platform of Tim Nguyen, PT, DPT, GCS.
 
 **Live site:** [reframeaging.com](https://reframeaging.com)
-**Host:** Cloudflare Pages, deploying automatically from the `main` branch of this repo.
+**Host:** Cloudflare Workers (static assets), deploying automatically from the `main` branch of this repo.
 
 ---
 
 ## The one rule: every public page lives at the root
 
-Every public page sits at the **top level of the repo**. Brand assets live in `brand/`, but there are **no page folders**, and there is only **one `index.html`** (the homepage). If a page moves into a folder, or a second `index.html` appears, stop and fix it before committing.
+Every public page sits at the **top level of the repo**. Brand assets live in `brand/` and unfinished work lives in `drafts/`, but there are **no page folders**, and there is only **one `index.html`** (the homepage). If a page moves into a folder, or a second `index.html` appears, stop and fix it before committing.
 
 This flat layout is deliberate: it's what keeps uploads from getting confused.
 
@@ -36,6 +36,10 @@ This flat layout is deliberate: it's what keeps uploads from getting confused.
 | `sitemap.xml` | Sitemap for search engines | `reframeaging.com/sitemap.xml` |
 | `robots.txt` | Crawl directives | `reframeaging.com/robots.txt` |
 | `README.md` | This file (not published) | — |
+| `drafts/` | Unfinished pages (not published, see below) | — |
+| `BRAND-VISION.md`, `brand/README.md` | Brand notes (not published) | — |
+| `scripts/build-public.mjs`, `validate-site.mjs` | Build and checks (not published) | — |
+| `wrangler.jsonc`, `package.json`, `package-lock.json`, `.gitignore` | Cloudflare and tool settings (not published) | — |
 
 **Important:** `index.html` is the homepage and must always be named exactly `index.html` at the root. `insights.html` is a normal page — it is *not* a second homepage. Don't let the two get swapped.
 
@@ -60,16 +64,42 @@ If either of these still exists in the repo, delete it:
 4. When GitHub asks to replace existing files, that's correct — confirm.
 5. Commit. Cloudflare rebuilds automatically in about a minute.
 
+If Cloudflare finds a problem (for example a link to a page that does not exist, or a missing image), **the live site stays as it was** and the change is not published. You will see a red ✗ next to the commit on GitHub, and the reason under **Workers & Pages → reframe-aging-website → Builds** in Cloudflare, in a message that starts "Build stopped". Fix the file, upload it again, and it publishes.
+
 To confirm it worked, open `reframeaging.com` on a phone: the top-left should show the `REFRAME AGING` logo, and the menu button should open the full navigation.
 
 ---
 
-## Cloudflare Pages settings (already configured)
+## What gets published
 
-- Framework preset: **None**
-- Build command: leave blank
-- Build output directory: `/`
-- Root directory: leave blank
+Cloudflare publishes a copy of the site built by `scripts/build-public.mjs`, never the whole repo. It includes:
+
+- top-level files ending `.html`, `.css`, `.jpg`, `.jpeg`, `.png`, `.webp`, `.gif`, `.svg`, `.ico` or `.pdf`;
+- `_redirects`, `_headers`, `robots.txt` and `sitemap.xml`;
+- image files in `brand/` (except `brand/og-image-source.svg`).
+
+Everything else is left out: documents, scripts, settings, Git data, and the `drafts/` folder. New articles and images at the top level are published automatically; there is no list to update.
+
+### Drafts
+
+Keep unfinished pages in the **`drafts/`** folder. Nothing in it is ever published or checked. On GitHub, use **Add file → Create new file** and type `drafts/` before the file name, or open the `drafts/` folder and use **Upload files**. To publish a draft, move it to the top level (edit the file and delete `drafts/` from its name), then add it to `insights.html` and `sitemap.xml` as described below.
+
+### Confidential material never goes in this repo
+
+This repository is **public on GitHub**: anyone can read every file in it, including drafts, notes and its history, even though the website does not publish them. Keep confidential material, patient information, contracts, finances and private notes somewhere private, never here. Deleting a file later does not remove it from the repository's history.
+
+---
+
+## Cloudflare settings (already configured)
+
+Cloudflare Workers dashboard, **Settings → Builds**:
+
+- Build command: **leave empty** (the build runs from `wrangler.jsonc`)
+- Deploy command: `npx wrangler deploy`
+- Version command: `npx wrangler versions upload`
+- Root directory: `/`
+
+Everything else (the published folder, the 404 page, redirects behaviour, logging) is in `wrangler.jsonc`, so changes are reviewed in a pull request and can be undone. `package.json` pins the Wrangler version Cloudflare uses.
 
 ---
 
@@ -85,13 +115,13 @@ To confirm it worked, open `reframeaging.com` on a phone: the top-left should sh
   5. Add a `<url>` line for it to `sitemap.xml`.
 - **Add a new top-level page:** copy any root `.html`, update the nav highlight (`aria-current="page"`), and add the new page to the nav on every other page.
 
-Before uploading, run:
+Before uploading, you can run the same build and checks Cloudflare runs (needs only Node.js, nothing to install):
 
 ```bash
-node validate-site.mjs
+node scripts/build-public.mjs
 ```
 
-This checks internal links, canonical URLs, shared logo use, footer year, placeholder language, and other consistency rules.
+This runs `validate-site.mjs` (internal links, canonical URLs, shared logo use, footer year, placeholder language and other consistency rules) on the published copy, then checks that every image, stylesheet and linked file exists and that nothing internal is included.
 
 ---
 
