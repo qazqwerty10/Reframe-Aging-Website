@@ -1,0 +1,50 @@
+# Runs the site validator (validate-site.mjs) on every pull request and on
+# every push to main. It only reads files: it does not build, deploy or
+# change anything, and Cloudflare deploys independently of this check.
+
+name: Validate site
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: validate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Show Node.js version
+        run: node --version
+
+      - name: Validate site
+        run: node validate-site.mjs
+
+      - name: Self-test - validator must catch a broken link
+        # Copies the site into a temporary folder outside the repository, adds
+        # one link to a page that does not exist, and expects the validator to
+        # fail on it. Nothing in the repository or on the live site changes.
+        run: |
+          work="$(mktemp -d)"
+          cp -R . "$work/site"
+          sed -i 's#</body>#<a href="/self-test-missing-page">self-test</a></body>#' "$work/site/index.html"
+          if (cd "$work/site" && node validate-site.mjs) > "$work/result.txt" 2>&1; then
+            cat "$work/result.txt"
+            echo "::error::The validator did not detect the injected broken link."
+            exit 1
+          fi
+          cat "$work/result.txt"
+          if ! grep -q 'broken internal link /self-test-missing-page' "$work/result.txt"; then
+            echo "::error::The validator failed, but not because of the injected broken link."
+            exit 1
+          fi
+          echo "Self-test passed: the injected broken link was detected."
